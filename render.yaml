@@ -5,6 +5,11 @@ services:
   region: frankfurt
   env: docker
   healthCheckPath: /healthz
+  # Uploaded installers. Without a disk Fleet keeps them in /tmp, which every restart empties.
+  disk:
+    name: fleet-installers
+    mountPath: /var/lib/fleet
+    sizeGB: 10
   envVars:
   - key: FLEET_MYSQL_ADDRESS
     fromService:
@@ -35,6 +40,8 @@ services:
     value: false
   - key: PORT
     value: 8080
+  - key: FLEET_SOFTWARE_INSTALLER_STORE_DIR
+    value: /var/lib/fleet
 
 - name: fleet-mysql
   type: pserv
