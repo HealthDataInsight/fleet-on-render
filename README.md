@@ -10,7 +10,7 @@ FleetDM is an open-source osquery fleet manager which simplifies managing osquer
 
 ## Features
 
-- **Automated Deployment**: Easy deployment of FleetDM using Render's infrastructure.
+- **Automated Deployment**: Deploys FleetDM on Render's infrastructure.
 - **Scalability**: Leverage Render's capabilities to scale your FleetDM deployment as your fleet grows.
 - **Security**: Built-in security features to help safeguard your data.
 - **Maintenance and Updates**: Simplified updates and maintenance through Render's managed services.
