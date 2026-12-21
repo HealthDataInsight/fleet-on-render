@@ -44,6 +44,9 @@ services:
     value: 8080
   - key: FLEET_SOFTWARE_INSTALLER_STORE_DIR
     value: /var/lib/fleet
+  # Fleet's temp files, such as installers it's downloading, on the disk: Render evicts an instance whose /tmp passes 2 GB
+  - key: TMPDIR
+    value: /var/lib/fleet/tmp
 
 - name: fleet-mysql
   type: pserv
