@@ -1,15 +1,17 @@
 services:
 - name: fleet
-  plan: standard
+  # 2 CPU, 4 GB. On 1 CPU, 2 GB, Fleet went down while GitOps downloaded a few GB of installers
+  plan: 2c-4g
   type: web
   region: frankfurt
   env: docker
   healthCheckPath: /healthz
   # Uploaded installers. Without a disk Fleet keeps them in /tmp, which every restart empties.
+  # 20 GB holds the ~9.4 GB of Fleet-maintained installers the corp fleets use, with room for updates. Render can grow a disk, not shrink it.
   disk:
     name: fleet-installers
     mountPath: /var/lib/fleet
-    sizeGB: 10
+    sizeGB: 20
   envVars:
   - key: FLEET_MYSQL_ADDRESS
     fromService:
